@@ -1,0 +1,370 @@
+{
+  "id": "factory_map_001",
+  "name": "自动化工厂主地图",
+  "nodes": [
+    {
+      "id": "node_001",
+      "position": { "x": 50, "y": 50 },
+      "type": "CHARGING",
+      "isChargingStation": true
+    },
+    {
+      "id": "node_002",
+      "position": { "x": 150, "y": 50 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_003",
+      "position": { "x": 250, "y": 50 },
+      "type": "PICKUP",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_004",
+      "position": { "x": 350, "y": 50 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_005",
+      "position": { "x": 450, "y": 50 },
+      "type": "DROPOFF",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_006",
+      "position": { "x": 50, "y": 150 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_007",
+      "position": { "x": 150, "y": 150 },
+      "type": "INTERSECTION",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_008",
+      "position": { "x": 250, "y": 150 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_009",
+      "position": { "x": 350, "y": 150 },
+      "type": "INTERSECTION",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_010",
+      "position": { "x": 450, "y": 150 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_011",
+      "position": { "x": 50, "y": 250 },
+      "type": "CHARGING",
+      "isChargingStation": true
+    },
+    {
+      "id": "node_012",
+      "position": { "x": 150, "y": 250 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_013",
+      "position": { "x": 250, "y": 250 },
+      "type": "DROPOFF",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_014",
+      "position": { "x": 350, "y": 250 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_015",
+      "position": { "x": 450, "y": 250 },
+      "type": "PICKUP",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_016",
+      "position": { "x": 50, "y": 350 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_017",
+      "position": { "x": 150, "y": 350 },
+      "type": "INTERSECTION",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_018",
+      "position": { "x": 250, "y": 350 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    },
+    {
+      "id": "node_019",
+      "position": { "x": 350, "y": 350 },
+      "type": "CHARGING",
+      "isChargingStation": true
+    },
+    {
+      "id": "node_020",
+      "position": { "x": 450, "y": 350 },
+      "type": "NORMAL",
+      "isChargingStation": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_001",
+      "fromNodeId": "node_001",
+      "toNodeId": "node_002",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_002",
+      "fromNodeId": "node_002",
+      "toNodeId": "node_003",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_003",
+      "fromNodeId": "node_003",
+      "toNodeId": "node_004",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_004",
+      "fromNodeId": "node_004",
+      "toNodeId": "node_005",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_005",
+      "fromNodeId": "node_001",
+      "toNodeId": "node_006",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_006",
+      "fromNodeId": "node_002",
+      "toNodeId": "node_007",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_007",
+      "fromNodeId": "node_003",
+      "toNodeId": "node_008",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_008",
+      "fromNodeId": "node_004",
+      "toNodeId": "node_009",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_009",
+      "fromNodeId": "node_005",
+      "toNodeId": "node_010",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_010",
+      "fromNodeId": "node_006",
+      "toNodeId": "node_007",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_011",
+      "fromNodeId": "node_007",
+      "toNodeId": "node_008",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_012",
+      "fromNodeId": "node_008",
+      "toNodeId": "node_009",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_013",
+      "fromNodeId": "node_009",
+      "toNodeId": "node_010",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_014",
+      "fromNodeId": "node_006",
+      "toNodeId": "node_011",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_015",
+      "fromNodeId": "node_007",
+      "toNodeId": "node_012",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_016",
+      "fromNodeId": "node_008",
+      "toNodeId": "node_013",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_017",
+      "fromNodeId": "node_009",
+      "toNodeId": "node_014",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_018",
+      "fromNodeId": "node_010",
+      "toNodeId": "node_015",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_019",
+      "fromNodeId": "node_011",
+      "toNodeId": "node_012",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_020",
+      "fromNodeId": "node_012",
+      "toNodeId": "node_013",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_021",
+      "fromNodeId": "node_013",
+      "toNodeId": "node_014",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_022",
+      "fromNodeId": "node_014",
+      "toNodeId": "node_015",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_023",
+      "fromNodeId": "node_011",
+      "toNodeId": "node_016",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_024",
+      "fromNodeId": "node_012",
+      "toNodeId": "node_017",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_025",
+      "fromNodeId": "node_014",
+      "toNodeId": "node_019",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_026",
+      "fromNodeId": "node_015",
+      "toNodeId": "node_020",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_027",
+      "fromNodeId": "node_016",
+      "toNodeId": "node_017",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_028",
+      "fromNodeId": "node_017",
+      "toNodeId": "node_018",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_029",
+      "fromNodeId": "node_018",
+      "toNodeId": "node_019",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    },
+    {
+      "id": "edge_030",
+      "fromNodeId": "node_019",
+      "toNodeId": "node_020",
+      "direction": "BIDIRECTIONAL",
+      "weight": 100.0,
+      "bidirectional": true
+    }
+  ],
+  "width": 500,
+  "height": 400
+}

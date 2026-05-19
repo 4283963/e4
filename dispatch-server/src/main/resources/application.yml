@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: dispatch-server
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+netty:
+  tcp-server:
+    port: 9000
+    boss-threads: 2
+    worker-threads: 16
+
+agv:
+  dispatch:
+    max-agvs: 200
+    path-planning-timeout-ms: 5000
+    speed-m-per-s: 1.0
+    charging-rate-per-second: 0.1
+    battery-drain-per-meter: 0.05
+    low-battery-threshold: 20.0

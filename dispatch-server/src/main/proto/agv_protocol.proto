@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package com.agv.dispatch.protocol;
+
+option java_package = "com.agv.dispatch.protocol.generated";
+option java_outer_classname = "AGVProtocol";
+option optimize_for = SPEED;
+
+enum MessageType {
+    UNKNOWN = 0;
+    HEARTBEAT = 1;
+    POSITION_REPORT = 2;
+    STATUS_REPORT = 3;
+    TASK_ACK = 4;
+    TASK_COMPLETE = 5;
+    ERROR_REPORT = 6;
+    PATH_ACK = 7;
+    COMMAND = 8;
+}
+
+enum AGVStatus {
+    STATUS_UNKNOWN = 0;
+    IDLE = 1;
+    MOVING = 2;
+    LOADING = 3;
+    UNLOADING = 4;
+    CHARGING = 5;
+    WAITING = 6;
+    ERROR = 7;
+    OFFLINE = 8;
+}
+
+enum CommandType {
+    CMD_UNKNOWN = 0;
+    CMD_MOVE = 1;
+    CMD_TASK = 2;
+    CMD_STOP = 3;
+    CMD_CHARGE = 4;
+    CMD_PAUSE = 5;
+    CMD_RESUME = 6;
+}
+
+message Point {
+    double x = 1;
+    double y = 2;
+}
+
+message Waypoint {
+    string node_id = 1;
+    Point position = 2;
+    int64 timestamp = 3;
+}
+
+message Heartbeat {
+    AGVStatus status = 1;
+    double battery = 2;
+    string state = 3;
+    double speed = 4;
+    double max_load = 5;
+}
+
+message PositionReport {
+    Point position = 1;
+    string node_id = 2;
+    double battery = 3;
+    double current_speed = 4;
+    double current_load = 5;
+}
+
+message StatusReport {
+    AGVStatus status = 1;
+    double battery = 2;
+    string current_node_id = 3;
+    string target_node_id = 4;
+    int32 path_progress = 5;
+    int32 path_total = 6;
+    map<string, double> statistics = 7;
+}
+
+message TaskAck {
+    string task_id = 1;
+    bool accepted = 2;
+    string reason = 3;
+}
+
+message TaskComplete {
+    string task_id = 1;
+    bool success = 2;
+    string reason = 3;
+    int64 duration_ms = 4;
+}
+
+message ErrorReport {
+    string error_code = 1;
+    string error_message = 2;
+    int32 severity = 3;
+}
+
+message PathAck {
+    bool accepted = 1;
+    int32 path_length = 2;
+    string reason = 3;
+}
+
+message Command {
+    CommandType command = 1;
+    string target_node_id = 2;
+    repeated Waypoint path = 3;
+    double speed = 4;
+    map<string, string> parameters = 5;
+    Task task = 6;
+}
+
+message Task {
+    string id = 1;
+    string type = 2;
+    string pickup_node_id = 3;
+    string dropoff_node_id = 4;
+    double priority = 5;
+    map<string, string> metadata = 6;
+}
+
+message AGVMessage {
+    MessageType type = 1;
+    string agv_id = 2;
+    int64 timestamp = 3;
+    int32 sequence = 4;
+
+    oneof payload {
+        Heartbeat heartbeat = 10;
+        PositionReport position_report = 11;
+        StatusReport status_report = 12;
+        TaskAck task_ack = 13;
+        TaskComplete task_complete = 14;
+        ErrorReport error_report = 15;
+        PathAck path_ack = 16;
+        Command command = 17;
+    }
+}
